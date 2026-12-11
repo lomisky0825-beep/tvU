@@ -334,3 +334,41 @@ p,.muted,.rank-info small,.map-bottom,.ranking-foot,.form-panel label,.admin-hel
 .pledge-list{width:100%}.pledge-heading+.pledge-entry{border-top:2px solid #888}.pledge-row{border-bottom:1px solid #ddd}.pledge-row>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;padding:21px 20px;color:#222;font-size:15px;font-weight:700;line-height:1.6}.pledge-row>summary::-webkit-details-marker{display:none}.pledge-row>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}.pledge-chevron{display:block;width:13px;height:13px;flex:none;border-right:2px solid #8c79ac;border-bottom:2px solid #8c79ac;transform:rotate(45deg);margin-right:6px;transition:transform .2s}.pledge-row[open] .pledge-chevron{transform:rotate(225deg)}.pledge-body{background:#f7f8fa;padding:22px 20px;color:#555}.pledge-body>p{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#555;line-height:1.85;font-size:14px}.pledge-admin-tools{display:flex;gap:5px;justify-content:flex-end;padding:8px;border-bottom:1px solid #ddd}.pledge-admin-tools button{padding:3px 9px;font-size:11px}.pledge-source-row{padding-top:15px;font-size:12px;color:var(--muted)}.pledge-source-row label{display:block;margin:10px 0}.pledge-source-row input{display:block;width:100%;margin-top:4px}.pledge-empty{padding:22px;border-top:2px solid #888;background:#f7f8fa}.pledge-edit-overlay{position:fixed;inset:0;z-index:1200;background:#20143266;display:grid;place-items:center;padding:20px}.pledge-editor{width:min(720px,100%);max-height:90vh;overflow:auto;padding:24px}.pledge-editor label{display:block;margin:14px 0}.pledge-editor input,.pledge-editor textarea{display:block;width:100%;margin-top:5px}.pledge-demo{max-width:1000px;margin:32px auto;padding:28px}.pledge-demo-note{background:#f5effa;padding:14px;border-radius:10px}.pledge-demo-save{display:flex;gap:12px;align-items:center;margin-top:20px}@media(max-width:600px){.pledge-row>summary{padding:17px 12px;font-size:14px}.pledge-body{padding:18px 12px}.pledge-heading h3{font-size:16px}.pledge-demo{margin:12px;padding:18px}}@media(prefers-reduced-motion:reduce){.pledge-chevron{transition:none}}
 
 .pledge-heading h3{text-align:center;color:#333;margin:0 0 18px;font-size:18px;line-height:1.6}.pledge-actions{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-bottom:12px}.pledge-actions button{padding:5px 10px;font-size:12px}
+/* Split-flap arrivals. The actual link and final values remain stationary below the leaves. */
+.ranking-scope{flex-wrap:wrap}
+.ranking-scope .flap-replay{margin-left:auto}
+@media(prefers-reduced-motion:no-preference){
+  .rank-flap-slot:not(.departure-visible) .rank-flap-stage{display:none}
+  .rank-flap-slot .rank-flap-stage{perspective:800px;--rank-delay:var(--arrival-delay,0ms)}
+  .rank-flap-stage .rank-flap-top{animation:departure-down .32s ease-in var(--rank-delay) 3 both}
+  .rank-flap-stage .rank-flap-bottom{animation:departure-land .32s ease-out var(--rank-delay) 3 both}
+  .rank-flap-stage .rank-flap-old-bottom{animation:departure-cover .96s linear var(--rank-delay) both}
+  .rank-flap-stage:after{content:"";position:absolute;z-index:4;inset:calc(50% - 1px) 0 auto;height:2px;background:#14101f66;animation:departure-cover .96s linear var(--rank-delay) both}
+  .rank-flap-stage .rank-row{background-color:var(--panel,#fff)}
+  .horizontal-chart .horizontal-row,.split-flap-data .sheet-bars>div{animation:none}
+  .horizontal-chart .horizontal-row.departure-visible,.sheet-bars>div.departure-visible{
+    transform-origin:center;animation:departure-row .34s ease-in-out var(--arrival-delay) 2 both;
+    animation-delay:var(--arrival-delay)!important
+  }
+  .departure-visible .horizontal-fill,.departure-visible .sheet-track i{
+    animation:departure-fill .7s ease-out both!important;animation-delay:calc(var(--arrival-delay) + .28s)!important;transform-origin:left
+  }
+}
+@keyframes departure-down{
+  0%{transform:rotateX(0);filter:brightness(1)}
+  48%,100%{transform:rotateX(-90deg);filter:brightness(.45)}
+}
+@keyframes departure-land{
+  0%,48%{transform:rotateX(90deg);filter:brightness(.55)}
+  90%{transform:rotateX(-5deg);filter:brightness(1)}
+  100%{transform:rotateX(0);filter:brightness(1)}
+}
+@keyframes departure-cover{0%,96%{opacity:1}100%{opacity:0}}
+@keyframes departure-row{
+  0%,100%{transform:perspective(800px) rotateX(0);filter:brightness(1)}
+  49%{transform:perspective(800px) rotateX(-89deg);filter:brightness(.5)}
+  50%{transform:perspective(800px) rotateX(89deg);filter:brightness(.5)}
+}
+@keyframes departure-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.flap-replay{display:none}}
+.monthly-ranking .ranking-scope{scroll-margin-top:76px}
